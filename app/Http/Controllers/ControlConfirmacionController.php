@@ -102,9 +102,10 @@ class ControlConfirmacionController extends Controller
     {
         if ($personas->isEmpty()) return collect();
 
-        $personaIds = $personas->pluck('id');
+        $personaIds    = $personas->pluck('id');
+        $personasPorId = $personas->keyBy('id');
 
-        return Contrato::withoutGlobalScope(AlcanceUsuarioScope::class)
+        $contratos = Contrato::withoutGlobalScope(AlcanceUsuarioScope::class)
             ->whereIn('persona_id', $personaIds)
             ->where('inicio_contrato', '<=', $fin->toDateString())
             ->where(function ($q) use ($inicio) {
@@ -115,7 +116,7 @@ class ControlConfirmacionController extends Controller
                 $q->whereNull('fecha_renuncia')
                   ->orWhere('fecha_renuncia', '>=', $inicio->toDateString());
             })
-            ->with(['persona', 'movimientos' => function ($q) use ($inicio, $fin) {
+            ->with(['movimientos' => function ($q) use ($inicio, $fin) {
                 $q->where('inicio', '<=', $fin->toDateString())
                   ->where(function ($m) use ($inicio) {
                       $m->whereNull('fin')
@@ -125,6 +126,15 @@ class ControlConfirmacionController extends Controller
                   ->orderByDesc('inicio');
             }])
             ->get();
+
+        // 'persona' se asigna a mano en vez de eager-load: la relación Contrato::persona()
+        // arrastra el global scope AlcanceUsuarioScope (que aquí ya quitamos vía
+        // withoutGlobalScope arriba, pero solo para la query de Contrato, no para la
+        // relación). $personas ya viene sin ese scope, así que reusarlo evita una
+        // segunda query y evita que personas fuera del alcance del usuario vengan null.
+        $contratos->each(fn ($c) => $c->setRelation('persona', $personasPorId->get($c->persona_id)));
+
+        return $contratos;
     }
 
     /**
