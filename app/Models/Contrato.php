@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Scopes\AlcanceUsuarioScope;
+use App\Models\Scopes\DocumentosOcultosScope;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
@@ -17,6 +18,7 @@ class Contrato extends Model
     protected static function booted(): void
     {
         static::addGlobalScope(new AlcanceUsuarioScope);
+        static::addGlobalScope(new DocumentosOcultosScope);
     }
 
     // Expresión SQL para el fin efectivo del contrato (fecha_renuncia tiene precedencia sobre fin_contrato)

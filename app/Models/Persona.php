@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Scopes\AlcanceUsuarioScope;
+use App\Models\Scopes\DocumentosOcultosScope;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Activitylog\LogOptions;
@@ -18,6 +19,7 @@ class Persona extends Model
     protected static function booted(): void
     {
         static::addGlobalScope(new AlcanceUsuarioScope('id'));
+        static::addGlobalScope(new DocumentosOcultosScope);
     }
 
     public function getActivitylogOptions(): LogOptions
