@@ -22,6 +22,11 @@ return [
             '72260933',
             '47411371',
             '47358542',
+            '72837813', // TORRES SANCHEZ JULLISSA MILAGROS
+            '08128800', // HUAMAN AQUINO GIOVANNA CONCEPCION
+            '44734513', // USCO LOLANDES CARLA RENNE
+            '72783777', // VALERIO HUAMAN STEPHANNIE GIANELLA
+            '76221884', // VASQUEZ ARIAS OSCAR AYMAR PAULINO
         ],
     ],
 
